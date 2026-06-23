@@ -1,0 +1,15 @@
+[Unit]
+Description=SteamHunt Telegram bot scheduler
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/steamhunt
+ExecStart=/opt/steamhunt/venv/bin/python /opt/steamhunt/scheduler_service.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
